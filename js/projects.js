@@ -274,7 +274,7 @@ window.PROJECTS = [
   {
     slug: "belen-fernandez",
     page: "belen-fernandez", // frutaputa.com/projects/belen-fernandez
-    title: "Belén Fernández",
+    title: "95 Belén Fernándezes",
     year: 2024,
     month: 8,
     place: "Madrid",
