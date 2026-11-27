@@ -463,8 +463,9 @@ window.PROJECTS = [
   },
   {
     slug: "marta-madrid-stencil",
-    page: "marta", // frutaputa.com/projects/marta
-    title: "Marta",
+    page: "marta-madrid", // frutaputa.com/projects/marta-madrid
+    aliases: ["marta"],
+    title: "Marta Madrid",
     year: 2022,
     place: "Madrid",
     type: "Stencil",
