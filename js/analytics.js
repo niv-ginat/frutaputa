@@ -3,7 +3,13 @@
   const GA_ID = "G-QQQL0DKLNP";
   const KEY = "fp-consent"; // "yes" | "no"
   let choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  try {
+    // Niv's own devices: open any page once with ?notrack to stop counting this browser (?track undoes it)
+    const q = new URLSearchParams(location.search);
+    if (q.has("notrack")) localStorage.setItem(KEY, "owner");
+    if (q.has("track")) localStorage.removeItem(KEY);
+    choice = localStorage.getItem(KEY);
+  } catch (e) {}
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
@@ -41,7 +47,7 @@
   }
 
   if (choice === "yes") load();
-  else if (choice !== "no") document.addEventListener("DOMContentLoaded", banner);
+  else if (choice !== "no" && choice !== "owner") document.addEventListener("DOMContentLoaded", banner);
 
   // the clicks that matter for commissions
   document.addEventListener("click", (e) => {

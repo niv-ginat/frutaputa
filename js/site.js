@@ -9,6 +9,7 @@
     isVideo(src)
       ? `<video src="${esc(src)}" autoplay muted loop playsinline preload="metadata" ${poster ? `poster="${esc(poster)}"` : ""} ${cls ? `class="${cls}"` : ""}></video>`
       : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" ${cls ? `class="${cls}"` : ""}/>`;
+  const href = (p) => "/projects/" + encodeURIComponent(p.page || p.slug);
   const byDateDesc = (a, b) => b.year - a.year || (b.month || 0) - (a.month || 0);
   P.sort(byDateDesc);
 
@@ -79,7 +80,7 @@
       const items = P.slice().sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
       list.innerHTML = items
         .map(
-          (p, i) => `<li><a href="project.html#${encodeURIComponent(p.slug)}" data-i="${P.indexOf(p)}">
+          (p, i) => `<li><a href="${href(p)}" data-i="${P.indexOf(p)}">
             ${!p.cover || isVideo(p.cover) ? "" : `<img class="mobile-thumb" src="${esc(p.cover)}" alt="" loading="lazy"/>`}
             <span class="yr">${p.year}</span>
             ${(s => `<span class="t"><span class="t-up">${esc(p.title)}${s}</span><span class="t-it" aria-hidden="true">${esc(p.title)}${s}</span></span>`)(p.soon ? ` <span class="micro soon-tag">( Soon )</span>` : "")}
@@ -110,8 +111,11 @@
   const proj = document.getElementById("project");
   if (proj) {
     const draw = () => {
-      const slug = new URLSearchParams(location.search).get("p") || decodeURIComponent(location.hash.slice(1));
-      const i = P.findIndex((p) => p.slug === slug);
+      // each project has its own page (projects/<page>.html, built by tools/build-pages.js) that names it in data-slug.
+      // old links (project.html#<slug> or ?p=<slug>) forward to that page.
+      const slug = proj.dataset.slug || new URLSearchParams(location.search).get("p") || decodeURIComponent(location.hash.slice(1));
+      const i = P.findIndex((p) => p.slug === slug || p.page === slug);
+      if (!proj.dataset.slug && i >= 0 && P[i].page) { location.replace(href(P[i])); return; }
       window.scrollTo(0, 0);
       if (i < 0) {
         setTheme("#2e2525", "#fe7359");
@@ -150,8 +154,8 @@
           .map((m, k) => `<figure>${media(m, p.title, "", m === p.loop ? p.cover : "")}<figcaption class="micro"><span>${esc(p.title)}</span><span>${k + 1} / ${n}</span></figcaption></figure>`)
           .join("")}</div>
         <nav class="pager micro">
-          ${older ? `<a href="project.html#${older.slug}">Earlier · ${older.year}<span class="t">${esc(older.title)}</span></a>` : ""}
-          ${newer ? `<a class="next" href="project.html#${newer.slug}">Later · ${newer.year}<span class="t">${esc(newer.title)}</span></a>` : ""}
+          ${older ? `<a href="${href(older)}">Earlier · ${older.year}<span class="t">${esc(older.title)}</span></a>` : ""}
+          ${newer ? `<a class="next" href="${href(newer)}">Later · ${newer.year}<span class="t">${esc(newer.title)}</span></a>` : ""}
         </nav>`;
       proj.querySelectorAll(".gallery img, .gallery video").forEach((el) => {
         const tag = () => {
@@ -164,7 +168,7 @@
         el.addEventListener("loadedmetadata", tag);
       });
     };
-    window.addEventListener("hashchange", draw);
+    if (!proj.dataset.slug) window.addEventListener("hashchange", draw);
     draw();
   }
 

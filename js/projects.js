@@ -4,7 +4,12 @@
   This one file drives the homepage index and every project page.
   To add a project, copy a block, give it a unique `slug`, and fill it in.
 
-  slug        used in the link: project.html#<slug>
+  slug        internal id; media folders use it (images/projects/<slug>/)
+  page        the project's own address: frutaputa.com/projects/<page>
+              After adding or editing a project, run:  node tools/build-pages.js
+              (rebuilds projects/<page>.html and sitemap.xml)
+  aliases     old page names; each keeps working and forwards to `page`.
+              Renaming a page? Move the old name into aliases, never delete it.
   title       project name
   year        number, used for the chronological order
   month       optional 1–12, orders projects within the same year
@@ -25,6 +30,7 @@
 window.PROJECTS = [
   {
     slug: "gallery-event",
+    page: "gallery-event", // frutaputa.com/projects/gallery-event
     title: "Gallery Event",
     year: 2026,
     month: 11,
@@ -52,6 +58,7 @@ window.PROJECTS = [
   },
   {
     slug: "pinta-malasana-2026",
+    page: "pinta-malasana-2026", // frutaputa.com/projects/pinta-malasana-2026
     title: "Pinta Malasaña 2026",
     year: 2026,
     month: 6,
@@ -73,7 +80,9 @@ window.PROJECTS = [
   },
   {
     slug: "stickers",
-    title: "Stickers",
+    page: "shiela-stickers", // frutaputa.com/projects/shiela-stickers
+    aliases: ["stickers"],
+    title: "Shiela Stickers",
     year: 2025,
     month: 9,
     place: "Madrid & Paris",
@@ -96,6 +105,7 @@ window.PROJECTS = [
   },
   {
     slug: "sao-paulo-mural",
+    page: "gal", // frutaputa.com/projects/gal
     title: "Gal",
     year: 2025,
     month: 9,
@@ -124,6 +134,7 @@ window.PROJECTS = [
   },
   {
     slug: "pinta-malasana",
+    page: "pinta-malasana", // frutaputa.com/projects/pinta-malasana
     title: "Pinta Malasaña",
     year: 2025,
     month: 6,
@@ -149,6 +160,7 @@ window.PROJECTS = [
   },
   {
     slug: "shiela",
+    page: "shiela", // frutaputa.com/projects/shiela
     title: "Shiela",
     year: 2025,
     month: 6,
@@ -170,6 +182,7 @@ window.PROJECTS = [
   },
   {
     slug: "alimentacion-screen-print",
+    page: "sleeping-women-screen-print", // frutaputa.com/projects/sleeping-women-screen-print
     title: "Sleeping Women Screen Print",
     year: 2025,
     month: 6,
@@ -189,6 +202,7 @@ window.PROJECTS = [
   },
   {
     slug: "alimentacion-mural",
+    page: "sleeping-women", // frutaputa.com/projects/sleeping-women
     title: "Sleeping Women",
     year: 2025,
     place: "Madrid",
@@ -211,6 +225,7 @@ window.PROJECTS = [
   },
   {
     slug: "tantas",
+    page: "tantas-papayas", // frutaputa.com/projects/tantas-papayas
     title: "Tantas Papayas",
     year: 2025,
     place: "", // TODO: city
@@ -234,6 +249,7 @@ window.PROJECTS = [
   },
   {
     slug: "the-dollies",
+    page: "the-dollies", // frutaputa.com/projects/the-dollies
     title: "The Dollies",
     year: 2025,
     month: 11,
@@ -257,6 +273,7 @@ window.PROJECTS = [
   },
   {
     slug: "belen-fernandez",
+    page: "belen-fernandez", // frutaputa.com/projects/belen-fernandez
     title: "Belén Fernández",
     year: 2024,
     month: 8,
@@ -282,6 +299,7 @@ window.PROJECTS = [
   },
   {
     slug: "san-gines-tiles",
+    page: "san-gines-tiles", // frutaputa.com/projects/san-gines-tiles
     title: "San Ginés Tiles",
     year: 2024,
     month: 12,
@@ -301,6 +319,7 @@ window.PROJECTS = [
   },
   {
     slug: "belen-lopez-mural",
+    page: "belen-lopez", // frutaputa.com/projects/belen-lopez
     title: "Belén López Mural",
     year: 2024,
     place: "Los Angeles",
@@ -318,6 +337,7 @@ window.PROJECTS = [
   },
   {
     slug: "hola-vecinas",
+    page: "hola-vecinas", // frutaputa.com/projects/hola-vecinas
     title: "Hola Vecinas",
     year: 2024,
     place: "Madrid",
@@ -329,6 +349,7 @@ window.PROJECTS = [
   },
   {
     slug: "eleanor-tiles",
+    page: "eleanor-tiles", // frutaputa.com/projects/eleanor-tiles
     title: "Eleanor Tiles",
     year: 2024,
     place: "Madrid",
@@ -347,6 +368,7 @@ window.PROJECTS = [
   },
   {
     slug: "a-namoradeira",
+    page: "a-namoradeira", // frutaputa.com/projects/a-namoradeira
     title: "A Namoradeira",
     year: 2024,
     place: "Madrid",
@@ -365,6 +387,7 @@ window.PROJECTS = [
   },
   {
     slug: "rotating-vase",
+    page: "rotating-vase", // frutaputa.com/projects/rotating-vase
     title: "Rotating Vase",
     year: 2024,
     place: "Madrid · Sevilla · Iceland · Los Angeles",
@@ -379,6 +402,7 @@ window.PROJECTS = [
   },
   {
     slug: "funfun-mural",
+    page: "funfun", // frutaputa.com/projects/funfun
     title: "Funfun Mural",
     year: 2023,
     place: "Madrid",
@@ -398,6 +422,7 @@ window.PROJECTS = [
   },
   {
     slug: "tikva-in-rotation",
+    page: "tikva-in-rotation", // frutaputa.com/projects/tikva-in-rotation
     title: "Tikva in Rotation",
     year: 2023,
     month: 3,
@@ -415,6 +440,7 @@ window.PROJECTS = [
   },
   {
     slug: "tikva-tiles",
+    page: "tikva-tiles", // frutaputa.com/projects/tikva-tiles
     title: "Tikva Tiles",
     year: 2023,
     place: "Madrid",
@@ -426,6 +452,7 @@ window.PROJECTS = [
   },
   {
     slug: "papaya-still-life",
+    page: "papaya-still-life", // frutaputa.com/projects/papaya-still-life
     title: "Papaya Still Life",
     year: 2023,
     place: "Los Angeles",
@@ -436,6 +463,7 @@ window.PROJECTS = [
   },
   {
     slug: "marta-madrid-stencil",
+    page: "marta", // frutaputa.com/projects/marta
     title: "Marta",
     year: 2022,
     place: "Madrid",
@@ -447,17 +475,20 @@ window.PROJECTS = [
   },
   {
     slug: "gift-for-mitch-and-sara",
+    page: "my-beloved", // frutaputa.com/projects/my-beloved
     title: "My Beloved",
     year: 2022,
     place: "Nashville",
     type: "Commission",
     cover: "images/projects/gift-for-mitch-and-sara/cover.jpg",
     loop: "video/loops/gift-for-mitch-and-sara.mp4",
+    youtube: "6xK-XWAW6XU",
     description: [], // TODO
     media: ["images/projects/gift-for-mitch-and-sara/cover.jpg"],
   },
   {
     slug: "care-packages",
+    page: "care-packages", // frutaputa.com/projects/care-packages
     title: "Care Packages",
     year: 2021,
     place: "Nashville",
@@ -474,6 +505,7 @@ window.PROJECTS = [
   },
   {
     slug: "fruta-puta-nightstand",
+    page: "nightstand", // frutaputa.com/projects/nightstand
     title: "Fruta Puta Nightstand",
     year: 2021,
     place: "Nashville",
