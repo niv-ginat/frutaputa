@@ -466,6 +466,7 @@ window.PROJECTS = [
     page: "marta-madrid", // frutaputa.com/projects/marta-madrid
     aliases: ["marta"],
     title: "Marta Madrid",
+    youtube: "LS5ncLGFrlY",
     year: 2022,
     place: "Madrid",
     type: "Stencil",
