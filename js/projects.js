@@ -387,8 +387,9 @@ window.PROJECTS = [
   },
   {
     slug: "rotating-vase",
-    page: "rotating-vase", // frutaputa.com/projects/rotating-vase
-    title: "Rotating Vase",
+    page: "sleeping-women-in-rotation", // frutaputa.com/projects/sleeping-women-in-rotation
+    aliases: ["rotating-vase"],
+    title: "Sleeping Women in Rotation",
     year: 2024,
     place: "Madrid · Sevilla · Iceland · Los Angeles",
     type: "Ceramics",
