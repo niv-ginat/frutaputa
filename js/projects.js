@@ -134,8 +134,9 @@ window.PROJECTS = [
   },
   {
     slug: "pinta-malasana",
-    page: "pinta-malasana", // frutaputa.com/projects/pinta-malasana
-    title: "Pinta Malasaña",
+    page: "pinta-malasana-2025", // frutaputa.com/projects/pinta-malasana-2025
+    aliases: ["pinta-malasana"],
+    title: "Pinta Malasaña 2025",
     year: 2025,
     month: 6,
     place: "Madrid",
