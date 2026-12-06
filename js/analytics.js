@@ -1,15 +1,28 @@
-/* Fruta Puta — Google Analytics, loaded only after the visitor says yes (EU cookie rules) */
+/* Fruta Puta — visit counting.
+   Plausible: cookie-free, counts every visit (no consent needed), loads for everyone except Niv's own devices.
+   Google Analytics: uses cookies, loaded only after the visitor says yes (EU cookie rules). */
 (function () {
+  const PLAUSIBLE_DOMAIN = "frutaputa.com";
   const GA_ID = "G-QQQL0DKLNP";
   const KEY = "fp-consent"; // "yes" | "no"
   let choice = null;
   try {
     // Niv's own devices: open any page once with ?notrack to stop counting this browser (?track undoes it)
     const q = new URLSearchParams(location.search);
-    if (q.has("notrack")) localStorage.setItem(KEY, "owner");
-    if (q.has("track")) localStorage.removeItem(KEY);
+    if (q.has("notrack")) { localStorage.setItem(KEY, "owner"); localStorage.setItem("plausible_ignore", "true"); }
+    if (q.has("track")) { localStorage.removeItem(KEY); localStorage.removeItem("plausible_ignore"); }
     choice = localStorage.getItem(KEY);
   } catch (e) {}
+
+  // Plausible (cookie-free)
+  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  if (choice !== "owner") {
+    const p = document.createElement("script");
+    p.defer = true;
+    p.setAttribute("data-domain", PLAUSIBLE_DOMAIN);
+    p.src = "https://plausible.io/js/script.outbound-links.js";
+    document.head.appendChild(p);
+  }
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
@@ -26,7 +39,10 @@
     gtag("config", GA_ID, { anonymize_ip: true });
   }
   // send an event (only if the visitor agreed)
-  window.fpTrack = function (name, params) { if (loaded) gtag("event", name, params || {}); };
+  window.fpTrack = function (name, params) {
+    if (choice !== "owner") plausible(name, { props: params || {} });
+    if (loaded) gtag("event", name, params || {});
+  };
 
   function banner() {
     const b = document.createElement("div");
