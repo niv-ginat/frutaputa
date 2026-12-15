@@ -1,27 +1,26 @@
 /* Fruta Puta — visit counting.
-   Plausible: cookie-free, counts every visit (no consent needed), loads for everyone except Niv's own devices.
+   Cloudflare Web Analytics: free and cookie-free, counts every visit (no consent needed), loads for everyone except Niv's own devices.
    Google Analytics: uses cookies, loaded only after the visitor says yes (EU cookie rules). */
 (function () {
-  const PLAUSIBLE_DOMAIN = "frutaputa.com";
+  const CF_BEACON_TOKEN = "f3d38d21b0bc4bc2bc09b4825c6d0465"; // public site token, not a secret
   const GA_ID = "G-QQQL0DKLNP";
   const KEY = "fp-consent"; // "yes" | "no"
   let choice = null;
   try {
     // Niv's own devices: open any page once with ?notrack to stop counting this browser (?track undoes it)
     const q = new URLSearchParams(location.search);
-    if (q.has("notrack")) { localStorage.setItem(KEY, "owner"); localStorage.setItem("plausible_ignore", "true"); }
-    if (q.has("track")) { localStorage.removeItem(KEY); localStorage.removeItem("plausible_ignore"); }
+    if (q.has("notrack")) localStorage.setItem(KEY, "owner");
+    if (q.has("track")) localStorage.removeItem(KEY);
     choice = localStorage.getItem(KEY);
   } catch (e) {}
 
-  // Plausible (cookie-free)
-  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  // Cloudflare Web Analytics (cookie-free)
   if (choice !== "owner") {
-    const p = document.createElement("script");
-    p.defer = true;
-    p.setAttribute("data-domain", PLAUSIBLE_DOMAIN);
-    p.src = "https://plausible.io/js/script.outbound-links.js";
-    document.head.appendChild(p);
+    const c = document.createElement("script");
+    c.defer = true;
+    c.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    c.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_BEACON_TOKEN }));
+    document.head.appendChild(c);
   }
 
   window.dataLayer = window.dataLayer || [];
@@ -40,7 +39,6 @@
   }
   // send an event (only if the visitor agreed)
   window.fpTrack = function (name, params) {
-    if (choice !== "owner") plausible(name, { props: params || {} });
     if (loaded) gtag("event", name, params || {});
   };
 
