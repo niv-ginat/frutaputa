@@ -461,6 +461,7 @@ window.PROJECTS = [
     place: "Los Angeles",
     type: "Painting",
     cover: "images/projects/papaya-still-life/cover.jpg",
+    thumb: "images/projects/papaya-still-life/thumb.jpg", // home-grid image
     description: [], // TODO
     media: ["images/projects/papaya-still-life/cover.jpg"],
   },
@@ -486,6 +487,7 @@ window.PROJECTS = [
     place: "Nashville",
     type: "Commission",
     cover: "images/projects/gift-for-mitch-and-sara/cover.jpg",
+    thumb: "images/projects/gift-for-mitch-and-sara/thumb.jpg", // home-grid image
     loop: "video/loops/gift-for-mitch-and-sara.mp4",
     youtube: "6xK-XWAW6XU",
     description: [], // TODO
@@ -516,6 +518,7 @@ window.PROJECTS = [
     place: "Nashville",
     type: "Furniture",
     cover: "images/projects/fruta-puta-nightstand/table.jpg",
+    thumb: "images/projects/fruta-puta-nightstand/thumb.jpg", // home-grid image
     loop: "video/loops/fruta-puta-nightstand.mp4",
     youtube: "Uu_fdgRtiHU",
     description: [], // TODO
