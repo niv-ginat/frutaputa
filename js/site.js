@@ -113,8 +113,9 @@
     };
     // deal tiles into columns left to right, so newest-first reads across the top row
     let cols = 0;
+    const colCount = () => { const w = window.innerWidth; return w < 760 ? 1 : w < 1100 ? 2 : 3; };
     function layout() {
-      const n = window.innerWidth < 1100 ? 2 : 3;
+      const n = colCount();
       const tiles = [...list.querySelectorAll(".m-item")];
       if (n === cols && list.children.length === n && list.firstElementChild.classList.contains("m-col")) return;
       cols = n;
@@ -122,7 +123,7 @@
       tiles.forEach((t, i) => columns[i % n].appendChild(t));
       list.replaceChildren(...columns);
     }
-    window.addEventListener("resize", () => { if ((window.innerWidth < 1100 ? 2 : 3) !== cols) layout(); });
+    window.addEventListener("resize", () => { if (colCount() !== cols) layout(); });
     document.querySelectorAll(".order button").forEach((b) =>
       b.addEventListener("click", () => {
         document.querySelectorAll(".order button").forEach((x) => x.setAttribute("aria-pressed", x === b));
