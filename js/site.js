@@ -73,35 +73,56 @@
     window.addEventListener("resize", onScroll);
     onScroll();
 
-    // index: one line per project, image follows the cursor
+    // index: a masonry cascade of covers; hovering a tile plays the project's loop if it has one
     const list = document.getElementById("index");
-    const hover = document.querySelector(".hover-media");
     const render = (order) => {
       const items = P.slice().sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
       list.innerHTML = items
-        .map(
-          (p, i) => `<li><a href="${href(p)}" data-i="${P.indexOf(p)}">
-            ${!p.cover || isVideo(p.cover) ? "" : `<img class="mobile-thumb" src="${esc(p.cover)}" alt="" loading="lazy"/>`}
-            <span class="yr">${p.year}</span>
-            ${(s => `<span class="t"><span class="t-up">${esc(p.title)}${s}</span><span class="t-it" aria-hidden="true">${esc(p.title)}${s}</span></span>`)(p.soon ? ` <span class="micro soon-tag">( Soon )</span>` : "")}
-            <span class="micro place">${esc(p.place || "")}</span>
-            <span class="micro type">${esc(p.type || "")}</span></a></li>`
-        )
+        .map((p) => {
+          const pic = p.cover && !isVideo(p.cover)
+            ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" decoding="async"/>`
+            : p.cover ? media(p.cover, p.title) : `<div class="soon-card"><span class="paren">Coming soon</span></div>`;
+          return `<div class="m-item"><a href="${href(p)}" data-i="${P.indexOf(p)}"${p.loop ? ` data-loop="${esc(p.loop)}"` : ""}>
+            <span class="m-media">${pic}</span>
+            <span class="m-cap micro"><span class="yr">${p.year}</span> ${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}<span class="m-place">${esc(p.place || "")}</span></span></a></div>`;
+        })
         .join("");
-      list.querySelectorAll("a").forEach((a) => {
-        const p = P[+a.dataset.i];
+      layout();
+      const canHover = window.matchMedia("(hover: hover)").matches && !reduce;
+      if (!canHover) return;
+      list.querySelectorAll("a[data-loop]").forEach((a) => {
+        const box = a.querySelector(".m-media");
+        let v = null;
         a.addEventListener("mouseenter", () => {
-          hover.innerHTML = p.loop || p.cover ? media(p.loop || p.cover, p.title, "", p.cover) : `<div class="soon-card"><span class="paren">Coming soon</span></div>`;
-          hover.classList.add("on");
+          if (!v) {
+            v = document.createElement("video");
+            Object.assign(v, { src: a.dataset.loop, muted: true, loop: true, playsInline: true, preload: "auto" });
+            v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true"); v.className = "m-loop";
+            box.appendChild(v);
+          }
+          v.currentTime = 0;
+          const go = v.play(); if (go && go.catch) go.catch(() => {});
+          a.classList.add("playing");
         });
-        a.addEventListener("mouseleave", () => hover.classList.remove("on"));
+        a.addEventListener("mouseleave", () => { a.classList.remove("playing"); if (v) v.pause(); });
       });
     };
-    window.addEventListener("mousemove", (e) => { hover.style.left = e.clientX + "px"; hover.style.top = e.clientY + "px"; });
+    // deal tiles into columns left to right, so newest-first reads across the top row
+    let cols = 0;
+    function layout() {
+      const n = window.innerWidth < 1100 ? 2 : 3;
+      const tiles = [...list.querySelectorAll(".m-item")];
+      if (n === cols && list.children.length === n && list.firstElementChild.classList.contains("m-col")) return;
+      cols = n;
+      const columns = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "m-col"; return c; });
+      tiles.forEach((t, i) => columns[i % n].appendChild(t));
+      list.replaceChildren(...columns);
+    }
+    window.addEventListener("resize", () => { if ((window.innerWidth < 1100 ? 2 : 3) !== cols) layout(); });
     document.querySelectorAll(".order button").forEach((b) =>
       b.addEventListener("click", () => {
         document.querySelectorAll(".order button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        render(b.dataset.order);
+        cols = 0; render(b.dataset.order);
       })
     );
     render("desc");
