@@ -538,3 +538,15 @@ window.FP_CONTACT = {
     ["Reddit", "https://www.reddit.com/user/vivafrutaputa/"],
   ],
 };
+
+/* Home-grid-only tiles: single works that don't have their own page yet. They link to the
+   project they belong to (Madrid Gazes Back! = the Gallery Event page) and never get a page built. */
+window.GRID_EXTRAS = [
+  { title: "La Fruta Sagrada", year: 2026, month: 11, place: "Madrid", cover: "images/grid/la-fruta-sagrada.jpg", link: "/projects/gallery-event" },
+  { title: "Virgen 1", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-1.jpg", link: "/projects/gallery-event" },
+  { title: "Frutas Putadas", year: 2026, month: 11, place: "Madrid", cover: "images/grid/frutas-putadas.jpg", link: "/projects/gallery-event" },
+  { title: "Virgen 2", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-2.jpg", link: "/projects/gallery-event" },
+  { title: "Las Bailaoras", year: 2026, month: 11, place: "Madrid", cover: "images/grid/las-bailaoras.jpg", link: "/projects/gallery-event" },
+  { title: "Virgen 3", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-3.jpg", link: "/projects/gallery-event" },
+  { title: "Virgen 4", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-4.jpg", link: "/projects/gallery-event" },
+];

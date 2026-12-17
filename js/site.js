@@ -73,17 +73,21 @@
     window.addEventListener("resize", onScroll);
     onScroll();
 
+    // each loop's own shape (width/height), so a tile is sized like its video and nothing jumps on hover.
+    // Regenerate with ffprobe when a loop is added: video/loops/<slug>.mp4
+    const LOOP_RATIO = {"video/loops/a-namoradeira.mp4": "1440/1080", "video/loops/alimentacion-mural.mp4": "960/644", "video/loops/alimentacion-screen-print.mp4": "960/720", "video/loops/belen-fernandez.mp4": "864/1080", "video/loops/belen-lopez-mural.mp4": "960/540", "video/loops/eleanor-tiles.mp4": "608/1080", "video/loops/fruta-puta-nightstand.mp4": "960/540", "video/loops/funfun-mural.mp4": "960/540", "video/loops/gallery-event.mp4": "960/720", "video/loops/gift-for-mitch-and-sara.mp4": "960/540", "video/loops/hola-vecinas-hands.mp4": "960/960", "video/loops/hola-vecinas.mp4": "960/540", "video/loops/marta-madrid-stencil.mp4": "608/1080", "video/loops/pinta-malasana-2026.mp4": "720/960", "video/loops/pinta-malasana.mp4": "810/1080", "video/loops/rotating-vase.mp4": "960/1200", "video/loops/san-gines-tiles.mp4": "1080/1080", "video/loops/sao-paulo-mural.mp4": "768/960", "video/loops/shiela.mp4": "720/900", "video/loops/stickers.mp4": "810/1080", "video/loops/tantas.mp4": "960/648", "video/loops/the-dollies.mp4": "960/648", "video/loops/tikva-in-rotation.mp4": "676/1080", "video/loops/tikva-table.mp4": "668/1080", "video/loops/tikva-tiles.mp4": "908/1080"};
     // index: a masonry cascade of covers; hovering a tile plays the project's loop if it has one
     const list = document.getElementById("index");
     const render = (order) => {
-      const items = P.slice().sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
+      const items = P.concat(window.GRID_EXTRAS || []).sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
       list.innerHTML = items
         .map((p) => {
           const pic = p.cover && !isVideo(p.cover)
             ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" decoding="async"/>`
             : p.cover ? media(p.cover, p.title) : `<div class="soon-card"><span class="paren">Coming soon</span></div>`;
-          return `<div class="m-item"><a href="${href(p)}" data-i="${P.indexOf(p)}"${p.loop ? ` data-loop="${esc(p.loop)}"` : ""}>
-            <span class="m-media">${pic}<span class="m-cap micro"><span class="m-t">${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}</span><span class="yr">${p.year}</span></span></span></a></div>`;
+          const ratio = p.loop && LOOP_RATIO[p.loop];
+          return `<div class="m-item"><a href="${esc(p.link || href(p))}"${p.loop ? ` data-loop="${esc(p.loop)}"` : ""}>
+            <span class="m-media${ratio ? " fixed" : ""}"${ratio ? ` style="aspect-ratio:${ratio}"` : ""}>${pic}<span class="m-cap micro"><span class="m-t">${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}</span><span class="yr">${p.year}</span></span></span></a></div>`;
         })
         .join("");
       layout();

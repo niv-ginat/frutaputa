@@ -111,23 +111,24 @@ img, video { display: block; max-width: 100%; }
 .order button[aria-pressed="true"] { font-style: italic; text-decoration: underline; text-underline-offset: 3px; }
 
 /* masonry cascade: one tile per project, natural image heights, columns fill top to bottom */
-.index { display: flex; gap: var(--pad); align-items: flex-start; }
-.m-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--pad) * 1.6); }
+.index { display: flex; gap: calc(var(--pad) / 2); align-items: flex-start; }
+.m-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--pad) * 0.8); }
 .m-item a { display: block; }
 .m-media { position: relative; display: block; overflow: hidden; background: rgba(0,0,0,0.06); }
 .m-media img, .m-media > video { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
+.m-media.fixed img, .m-media.fixed > video { height: 100%; object-fit: cover; }
 .m-media .m-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s; }
 .index a.playing .m-loop { opacity: 1; }
 .index a:hover .m-media img { transform: scale(1.02); }
 .m-media .soon-card { aspect-ratio: 4 / 5; display: grid; place-items: center; }
 /* caption sits over the tile and fades in on hover, while the loop plays */
-.m-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
-  padding: 36px 12px 10px; color: #fff; background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0)); opacity: 0; transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.m-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 12px 10px; color: #fff; background: rgba(28,24,24,0.88); opacity: 0; transform: translateY(100%);
+  transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; }
 .m-cap .m-t { font-size: 11px; letter-spacing: 0.06em; }
 .m-cap .yr { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 13px; letter-spacing: 0; text-transform: none; opacity: 0.85; }
 .index a:hover .m-cap, .index a:focus-visible .m-cap { opacity: 1; transform: none; }
-@media (hover: none) { .m-cap { opacity: 1; transform: none; padding-top: 28px; } }
+@media (hover: none) { .m-cap { opacity: 1; transform: none; } }
 .tagline { text-align: center; margin-top: 16vh; }
 
 /* ---------- project page ---------- */
@@ -196,8 +197,8 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
   .order { margin-top: 12px; }
   .title-block .note-b { margin-top: 12px; }
   .work, .wt, .project { padding-top: 100px; }
-  .index { gap: 10px; }
-  .m-col { gap: 18px; }
+  .index { gap: 5px; }
+  .m-col { gap: 9px; }
   .p-meta, .cols { grid-template-columns: 1fr 1fr; }
   form.enquiry { grid-template-columns: 1fr; }
   .wt-head .note { position: static; margin-bottom: 20px; }
