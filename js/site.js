@@ -82,10 +82,11 @@
       const items = P.concat(window.GRID_EXTRAS || []).sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
       list.innerHTML = items
         .map((p) => {
-          const pic = p.cover && !isVideo(p.cover)
-            ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" decoding="async"/>`
+          const im = p.thumb || p.cover;
+          const pic = im && !isVideo(im)
+            ? `<img src="${esc(im)}" alt="${esc(p.title)}" loading="lazy" decoding="async"/>`
             : p.cover ? media(p.cover, p.title) : `<div class="soon-card"><span class="paren">Coming soon</span></div>`;
-          const ratio = p.loop && LOOP_RATIO[p.loop];
+          const ratio = !p.thumb && p.loop && LOOP_RATIO[p.loop]; // a hand-made thumb keeps its own shape; the loop fills it on hover
           return `<div class="m-item"><a href="${esc(p.link || href(p))}"${p.loop ? ` data-loop="${esc(p.loop)}"` : ""}>
             <span class="m-media${ratio ? " fixed" : ""}"${ratio ? ` style="aspect-ratio:${ratio}"` : ""}>${pic}<span class="m-cap micro"><span class="m-t">${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}</span><span class="yr">${p.year}</span></span></span></a></div>`;
         })

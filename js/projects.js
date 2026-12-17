@@ -356,6 +356,7 @@ window.PROJECTS = [
     place: "Madrid",
     type: "Tiles",
     cover: "images/projects/eleanor-tiles/cover.jpg",
+    thumb: "images/projects/eleanor-tiles/thumb.jpg", // home-grid image; the tile takes this image's shape
     loop: "video/loops/eleanor-tiles.mp4",
     description: [], // TODO
     media: [
