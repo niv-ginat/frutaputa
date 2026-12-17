@@ -83,8 +83,7 @@
             ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" decoding="async"/>`
             : p.cover ? media(p.cover, p.title) : `<div class="soon-card"><span class="paren">Coming soon</span></div>`;
           return `<div class="m-item"><a href="${href(p)}" data-i="${P.indexOf(p)}"${p.loop ? ` data-loop="${esc(p.loop)}"` : ""}>
-            <span class="m-media">${pic}</span>
-            <span class="m-cap micro"><span class="yr">${p.year}</span> ${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}<span class="m-place">${esc(p.place || "")}</span></span></a></div>`;
+            <span class="m-media">${pic}<span class="m-cap micro"><span class="m-t">${esc(p.title)}${p.soon ? ` <span class="soon-tag">( Soon )</span>` : ""}</span><span class="yr">${p.year}</span></span></span></a></div>`;
         })
         .join("");
       layout();
