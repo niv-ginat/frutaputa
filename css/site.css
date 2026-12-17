@@ -112,7 +112,7 @@ img, video { display: block; max-width: 100%; }
 
 /* masonry cascade: one tile per project, natural image heights, columns fill top to bottom */
 .index { display: flex; gap: calc(var(--pad) / 2); align-items: flex-start; }
-.m-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--pad) * 0.8); }
+.m-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--pad) / 2); }
 .m-item a { display: block; }
 .m-media { position: relative; display: block; overflow: hidden; background: rgba(0,0,0,0.06); }
 .m-media img, .m-media > video { display: block; width: 100%; height: auto; transition: transform 0.6s ease; }
@@ -198,7 +198,7 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
   .title-block .note-b { margin-top: 12px; }
   .work, .wt, .project { padding-top: 100px; }
   .index { gap: 5px; }
-  .m-col { gap: 9px; }
+  .m-col { gap: 5px; }
   .p-meta, .cols { grid-template-columns: 1fr 1fr; }
   form.enquiry { grid-template-columns: 1fr; }
   .wt-head .note { position: static; margin-bottom: 20px; }
