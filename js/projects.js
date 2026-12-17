@@ -360,7 +360,7 @@ window.PROJECTS = [
     loop: "video/loops/eleanor-tiles.mp4",
     description: [], // TODO
     media: [
-      "images/projects/eleanor-tiles/cover.jpg",
+      "images/projects/eleanor-tiles/photo-1.jpg",
       "images/projects/eleanor-tiles/post-1.jpg",
       "images/projects/eleanor-tiles/post-2.jpg",
       "images/projects/eleanor-tiles/post-3.jpg",
