@@ -375,7 +375,7 @@ window.PROJECTS = [
     year: 2024,
     place: "Madrid",
     type: "Tiles",
-    cover: "images/projects/a-namoradeira/overhead.jpg",
+    cover: "images/projects/a-namoradeira/cover.jpg",
     loop: "video/loops/a-namoradeira.mp4",
     description: [], // TODO
     media: [
