@@ -325,7 +325,7 @@ window.PROJECTS = [
     year: 2024,
     place: "Los Angeles",
     type: "Mural",
-    cover: "images/projects/belen-lopez-mural/angle.jpg",
+    cover: "images/projects/belen-lopez-mural/cover.jpg",
     loop: "video/loops/belen-lopez-mural.mp4",
     description: [], // TODO
     media: [
