@@ -527,6 +527,68 @@ window.PROJECTS = [
       "images/projects/fruta-puta-nightstand/top.jpg",
     ],
   },
+  {
+    slug: "hanukkah-animation",
+    page: "hanukkah-animation", // frutaputa.com/projects/hanukkah-animation
+    title: "Hanukkah Animation",
+    year: 2026,
+    month: 12,
+    place: "",
+    type: "Animation",
+    cover: "images/projects/hanukkah-animation/cover.jpg",
+    loop: "video/loops/hanukkah-animation.mp4",
+    description: [], // TODO
+    media: [
+      "images/projects/hanukkah-animation/cover.jpg",
+    ],
+  },
+  {
+    slug: "have-an-inspiring-day",
+    page: "have-an-inspiring-day", // frutaputa.com/projects/have-an-inspiring-day
+    title: "Have an Inspiring Day",
+    year: 2026,
+    month: 8,
+    place: "Madrid",
+    type: "Mural",
+    cover: "images/projects/have-an-inspiring-day/cover.jpg",
+    description: [], // TODO
+    media: [
+      "images/projects/have-an-inspiring-day/cover.jpg",
+      "images/projects/have-an-inspiring-day/wide.jpg",
+      "images/projects/have-an-inspiring-day/portraits-1.jpg",
+      "images/projects/have-an-inspiring-day/portraits-2.jpg",
+      "images/projects/have-an-inspiring-day/portraits-3.jpg",
+      "images/projects/have-an-inspiring-day/lettering.jpg",
+      "images/projects/have-an-inspiring-day/visitor.jpg",
+      "images/projects/have-an-inspiring-day/team.jpg",
+      "images/projects/have-an-inspiring-day/primer.jpg",
+      "images/projects/have-an-inspiring-day/tracing.jpg",
+      "images/projects/have-an-inspiring-day/design.jpg",
+    ],
+  },
+  {
+    slug: "dad-mural",
+    page: "dad-mural", // frutaputa.com/projects/dad-mural
+    title: "Dad Mural",
+    year: 2025,
+    month: 11,
+    place: "",
+    type: "Mural",
+    cover: "images/projects/dad-mural/cover.jpg",
+    description: [], // TODO
+    media: [
+      "images/projects/dad-mural/cover.jpg",
+      "images/projects/dad-mural/straight-on.jpg",
+      "images/projects/dad-mural/artist.jpg",
+      "images/projects/dad-mural/artist-seated.jpg",
+      "images/projects/dad-mural/detail-1.jpg",
+      "images/projects/dad-mural/detail-2.jpg",
+      "images/projects/dad-mural/close.jpg",
+      "images/projects/dad-mural/process-1.jpg",
+      "images/projects/dad-mural/process-2.jpg",
+      "images/projects/dad-mural/design.jpg",
+    ],
+  },
 ];
 
 /* Contact details used across the site */
