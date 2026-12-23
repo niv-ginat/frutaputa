@@ -79,7 +79,7 @@
     // index: a masonry cascade of covers; hovering a tile plays the project's loop if it has one
     const list = document.getElementById("index");
     const render = (order) => {
-      const items = P.concat(window.GRID_EXTRAS || []).sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
+      const items = P.filter((p) => !p.noGrid).concat(window.GRID_EXTRAS || []).sort(order === "asc" ? (a, b) => -byDateDesc(a, b) : byDateDesc);
       list.innerHTML = items
         .map((p) => {
           const im = p.thumb || p.cover;

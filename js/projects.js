@@ -589,6 +589,37 @@ window.PROJECTS = [
       "images/projects/dad-mural/design.jpg",
     ],
   },
+  {
+    slug: "virgens",
+    page: "virgens", // frutaputa.com/projects/virgens
+    noGrid: true, // the four Virgen tiles on the home grid link here instead
+    title: "Virgens",
+    year: 2026,
+    month: 5,
+    place: "Madrid",
+    type: "Painted tiles",
+    cover: "images/projects/virgens/cover.jpg",
+    loop: "video/loops/virgen-1.mp4",
+    description: [
+      "Four Spanish Virgins, each painted dot by dot on four black tiles inside a dotted border: pink, yellow, blue and gold.",
+      "First shown at Madrid Gazes Back!, my first exhibition, at VNT Madrid in May 2026.",
+    ],
+    media: [
+      "images/projects/virgens/cover.jpg",
+      "images/projects/virgens/virgen-1.jpg",
+      "images/projects/virgens/virgen-2.jpg",
+      "images/projects/virgens/virgen-3.jpg",
+      "images/projects/virgens/virgen-4.jpg",
+      "images/projects/virgens/virgen-1-close.jpg",
+      "images/projects/virgens/virgen-2-close.jpg",
+      "images/projects/virgens/virgen-3-close.jpg",
+      "images/projects/virgens/virgen-4-close.jpg",
+      "images/projects/virgens/virgen-1-white.jpg",
+      "images/projects/virgens/virgen-2-white.jpg",
+      "images/projects/virgens/virgen-3-white.jpg",
+      "images/projects/virgens/virgen-4-white.jpg",
+    ],
+  },
 ];
 
 /* Contact details used across the site */
@@ -609,10 +640,10 @@ window.FP_CONTACT = {
    project they belong to (Madrid Gazes Back! = the Gallery Event page) and never get a page built. */
 window.GRID_EXTRAS = [
   { title: "La Fruta Sagrada", year: 2026, month: 11, place: "Madrid", cover: "images/grid/la-fruta-sagrada.jpg", link: "/projects/gallery-event" },
-  { title: "Virgen 1", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-1.jpg", loop: "video/loops/virgen-1.mp4", link: "/projects/gallery-event" },
+  { title: "Virgen 1", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-1.jpg", loop: "video/loops/virgen-1.mp4", link: "/projects/virgens" },
   { title: "Frutas Putadas", year: 2026, month: 11, place: "Madrid", cover: "images/grid/frutas-putadas.jpg", link: "/projects/gallery-event" },
-  { title: "Virgen 2", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-2.jpg", loop: "video/loops/virgen-2.mp4", link: "/projects/gallery-event" },
+  { title: "Virgen 2", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-2.jpg", loop: "video/loops/virgen-2.mp4", link: "/projects/virgens" },
   { title: "Las Bailaoras", year: 2026, month: 11, place: "Madrid", cover: "images/grid/las-bailaoras.jpg", link: "/projects/gallery-event" },
-  { title: "Virgen 3", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-3.jpg", loop: "video/loops/virgen-3.mp4", link: "/projects/gallery-event" },
-  { title: "Virgen 4", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-4.jpg", loop: "video/loops/virgen-4.mp4", link: "/projects/gallery-event" },
+  { title: "Virgen 3", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-3.jpg", loop: "video/loops/virgen-3.mp4", link: "/projects/virgens" },
+  { title: "Virgen 4", year: 2026, month: 11, place: "Madrid", cover: "images/grid/virgen-4.jpg", loop: "video/loops/virgen-4.mp4", link: "/projects/virgens" },
 ];
