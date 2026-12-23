@@ -529,8 +529,8 @@ window.PROJECTS = [
   },
   {
     slug: "hanukkah-animation",
-    page: "hanukkah-animation", // frutaputa.com/projects/hanukkah-animation
-    title: "Hanukkah Animation",
+    page: "hanukkah-2026", // frutaputa.com/projects/hanukkah-2026
+    title: "Hanukkah 2026",
     year: 2026,
     month: 12,
     place: "",
