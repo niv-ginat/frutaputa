@@ -27,7 +27,7 @@
 
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   document.querySelectorAll("[data-email]").forEach((el) => {
-    el.href = "mailto:" + C.email;
+    el.href = "/go/email/"; // counted as an email click, then opens the email app
     if (!el.textContent.trim()) el.textContent = C.email;
   });
 
@@ -208,7 +208,9 @@
       const subject = `Project enquiry: ${f.get("type") || "New project"} — ${f.get("name") || ""}`;
       const body = ["Name: " + f.get("name"), "Email: " + f.get("email"), "Project: " + f.get("type"), "Location: " + f.get("location"),
         "Timing: " + f.get("timing"), "Budget: " + f.get("budget"), "", f.get("message")].join("\n");
-      location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const url = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      try { sessionStorage.setItem("fp-mailto", url); location.href = "/go/enquiry/"; } // counted as an enquiry, then opens the email
+      catch (err) { location.href = url; }
     });
   }
 
