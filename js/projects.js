@@ -629,7 +629,7 @@ window.PROJECTS = [
 
 /* Contact details used across the site */
 window.FP_CONTACT = {
-  email: "niv.ginat@gmail.com",
+  email: "vivafrutaputa@gmail.com",
   instagram: "https://www.instagram.com/vivafrutaputa/",
   // footer socials, in this order (plain-text links)
   socials: [

@@ -47,7 +47,7 @@
   // "Email me" is counted as an enquiry (/go/enquiry/), then opens an email with the subject filled in
   const collabBtn = document.getElementById("collab-email");
   if (collabBtn) collabBtn.addEventListener("click", () => {
-    try { sessionStorage.setItem("fp-mailto", "mailto:" + (C.email || "niv.ginat@gmail.com") + "?subject=" + encodeURIComponent("I wanna collaborate")); } catch (e) {}
+    try { sessionStorage.setItem("fp-mailto", "mailto:" + (C.email || "vivafrutaputa@gmail.com") + "?subject=" + encodeURIComponent("I wanna collaborate")); } catch (e) {}
   });
 
   const splashWrap = document.querySelector(".splash-wrap");
