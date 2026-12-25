@@ -251,14 +251,15 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
 
 .cta-layer { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; transition: opacity 0.4s; }
 .cta-layer.gone { opacity: 0; }
+:root { --big: calc((100vw - 2 * var(--pad)) / 6.1); } /* the largest size at which COLLABORATE fits the screen; FRUTAPUTA uses the same */
 @font-face { font-family: "Sud"; src: url("../fonts/sud.woff2") format("woff2"); font-display: swap; } /* Sud — VJ Type (Jeremy Schneider) */
 /* the wordmark stays still on screen while the video slides away underneath, so the video's top edge wipes it off */
 .hero-mark { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-50% - var(--y, 0px))); z-index: 4; margin: 0; text-align: center;
-  font-family: "Sud", var(--sans); font-weight: 400; font-size: clamp(64px, 21vw, 420px); line-height: 1; letter-spacing: 0.01em;
+  font-family: "Sud", var(--sans); font-weight: 400; font-size: var(--big); line-height: 1; letter-spacing: 0.01em;
   color: var(--cream); pointer-events: none; }
-.cta-big { pointer-events: auto; font-family: "Sud", var(--sans); font-weight: 400; text-transform: uppercase; color: var(--coral);
-  font-size: clamp(48px, 12vw, 240px); line-height: 1; letter-spacing: 0.01em; text-align: center; white-space: nowrap; }
-.cta-big:hover { color: var(--papaya); }
+.cta-big { pointer-events: auto; font-family: "Sud", var(--sans); font-weight: 400; text-transform: uppercase; color: #fff;
+  font-size: var(--big); line-height: 0.95; letter-spacing: 0.01em; text-align: center; white-space: nowrap; }
+.cta-big:hover { color: var(--peach); }
 
 .work { padding: 6vh var(--pad) 30vh; }
 .work-note { margin: 0 0 18px; position: relative; z-index: 4; }
@@ -275,4 +276,8 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
 .film-file { margin: 0; }
 .film-file video { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #000; }
 .film-file figcaption { margin-top: 6px; }
-@media (max-width: 759px) { .cta-big { white-space: normal; font-size: 21vw; line-height: 0.95; } }
+
+
+/* homepage sits on ink so the white call to action reads */
+body.home .nav.solid { background: rgba(46,37,37,0.92); color: var(--cream); }
+body.home .work-note, body.home .tagline { color: var(--cream); }
