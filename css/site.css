@@ -68,7 +68,7 @@ img, video { display: block; max-width: 100%; }
 .nav .menu ul { list-style: none; margin: 0; padding: 0; }
 .nav .status { bottom: var(--pad); left: var(--pad); }
 .nav .place { bottom: var(--pad); right: var(--pad); text-align: right; }
-.nav a:hover { font-style: italic; }
+.nav a:hover { opacity: 0.6; }
 .nav .status, .nav .place { transition: opacity 0.3s; }
 .nav.hide-corners .status, .nav.hide-corners .place { opacity: 0; pointer-events: none; }
 
@@ -109,7 +109,7 @@ img, video { display: block; max-width: 100%; }
 .title-block .note-b { position: absolute; left: 0; bottom: 6%; max-width: 260px; }
 .order { position: absolute; right: 0; top: 4%; display: flex; gap: 14px; }
 .order button { all: unset; cursor: pointer; font: inherit; }
-.order button[aria-pressed="true"] { font-style: italic; text-decoration: underline; text-underline-offset: 3px; }
+.order button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
 
 /* masonry cascade: one tile per project, natural image heights, columns fill top to bottom */
 .index { display: flex; gap: calc(var(--pad) / 2); align-items: flex-start; }
@@ -152,7 +152,7 @@ img, video { display: block; max-width: 100%; }
 .gallery figcaption { margin-top: 8px; display: flex; justify-content: space-between; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid currentColor; margin-top: 18vh; padding-top: 12px; }
 .pager .t { display: block; font-family: var(--serif); text-transform: uppercase; font-size: clamp(28px, 4vw, 64px); line-height: 0.9; margin-top: 8px; letter-spacing: -0.03em; }
-.pager a:hover .t { font-style: italic; text-transform: none; }
+.pager a:hover .t { opacity: 0.6; }
 .pager .next { text-align: right; grid-column: 2; }
 
 /* ---------- work together ---------- */
@@ -179,12 +179,12 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
 .enquiry ::placeholder { color: inherit; opacity: 0.45; }
 .enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; border-bottom-width: 2px; }
 .btn { all: unset; cursor: pointer; justify-self: start; }
-.btn:hover { font-style: italic; }
+.btn:hover {  }
 .btn .giant { font-size: clamp(40px, 6vw, 96px); }
 
 /* ---------- footer ---------- */
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px var(--pad) 18px; border-top: 1px solid currentColor; }
-.footer a:hover { font-style: italic; }
+.footer a:hover { opacity: 0.6; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
@@ -212,7 +212,7 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
   background: var(--fg); color: var(--bg); padding: 10px 16px; max-width: calc(100% - 28px);
 }
 .consent button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin-left: 14px; }
-.consent button:hover { font-style: italic; }
+.consent button:hover {  }
 
 /* placeholders for projects whose media isn't in yet (projects.js: soon: true) */
 .soon-tag { opacity: .6; letter-spacing: .08em; }
@@ -240,7 +240,7 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
 .nav.solid { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); }
 .nav.solid .nav-cta { background: var(--coral); border-color: var(--coral); color: #fff; }
 .nav-cta { border: 1px solid currentColor; border-radius: 0; padding: 6px 14px; }
-.nav-cta:hover { font-style: normal !important; background: #fff; color: #000; }
+.nav-cta:hover { opacity: 1; background: #fff; color: #000; }
 
 .hero { height: 300vh; position: relative; } /* 1 screen + HERO_TRAVEL (2) in site.js */
 .hero-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 3; pointer-events: none; display: block; }
