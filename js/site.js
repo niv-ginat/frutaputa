@@ -36,6 +36,11 @@
     el.innerHTML = C.socials.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join(" &nbsp;·&nbsp; ");
   });
 
+  // every page's top bar: the Work Together link becomes the "I wanna collaborate" button
+  document.querySelectorAll('.nav a[href$="work-together.html"]').forEach((a) => {
+    if (!a.classList.contains("nav-cta")) { a.classList.add("nav-cta"); a.textContent = "I wanna collaborate"; }
+  });
+
   const splashWrap = document.querySelector(".splash-wrap");
   const nav = document.querySelector(".nav");
   function navTone() {
