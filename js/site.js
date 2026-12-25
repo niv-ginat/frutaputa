@@ -39,9 +39,15 @@
   // every page's top bar: the name reads FRUTAPUTA in Sud
   document.querySelectorAll(".nav .brand").forEach((b) => { b.textContent = "FRUTAPUTA"; b.setAttribute("aria-label", "Fruta Puta, home"); });
   // every page's top bar: the Work Together link becomes the "I wanna collaborate" button
-  document.querySelectorAll('.nav a[href$="work-together.html"]').forEach((a) => {
+  document.querySelectorAll('.nav a[href$="work-together.html"], .nav a[href$="#collab"]').forEach((a) => {
     if (!a.classList.contains("nav-cta")) { a.classList.add("nav-cta"); a.textContent = "I wanna collaborate"; }
     const li = a.closest("li"); if (li && li.parentElement) li.parentElement.appendChild(li); // button goes last
+  });
+
+  // "Email me" is counted as an enquiry (/go/enquiry/), then opens an email with the subject filled in
+  const collabBtn = document.getElementById("collab-email");
+  if (collabBtn) collabBtn.addEventListener("click", () => {
+    try { sessionStorage.setItem("fp-mailto", "mailto:" + (C.email || "niv.ginat@gmail.com") + "?subject=" + encodeURIComponent("I wanna collaborate")); } catch (e) {}
   });
 
   const splashWrap = document.querySelector(".splash-wrap");
@@ -72,7 +78,7 @@
       const t = Math.min(1, Math.max(0, window.scrollY / (h * HERO_TRAVEL)));
       const e = reduce ? (t > 0.5 ? 1 : 0) : Math.pow(t, 1.8);
       if (heroVid) heroVid.style.setProperty("--y", e * h * 1.02 + "px");
-      if (ctaLayer && work) ctaLayer.classList.toggle("gone", work.getBoundingClientRect().bottom < h * 0.75);
+      if (ctaLayer && work) ctaLayer.classList.toggle("gone", work.getBoundingClientRect().bottom < h * 0.9);
       if (nav) nav.classList.toggle("solid", t >= 1);
     }
     window.addEventListener("scroll", onScroll, { passive: true });

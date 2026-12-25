@@ -283,7 +283,7 @@ body.home .nav.solid { background: rgba(46,37,37,0.92); color: var(--cream); }
 body.home .work-note, body.home .tagline { color: var(--cream); }
 
 /* Work Together, simplified (Dec 25): just the big line and one email button */
-.collab { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 28px; padding: 120px var(--pad) 80px; text-align: center; }
+.collab { position: relative; z-index: 4; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 80px var(--pad) 40px; text-align: center; }
 .collab-title { margin: 0; pointer-events: auto; }
 .collab-note { color: var(--cream); max-width: 34em; margin: 0; }
 .collab-btn { font-family: "Sud", var(--sans); font-size: clamp(28px, 4vw, 56px); text-transform: uppercase; letter-spacing: 0.02em;

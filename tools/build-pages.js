@@ -76,7 +76,7 @@ for (const p of P) for (const a of p.aliases || []) {
 `);
 }
 
-const fixed = ["", "work-together.html", "about.html", "press.html"];
+const fixed = ["", "about.html", "press.html"];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${fixed.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}
