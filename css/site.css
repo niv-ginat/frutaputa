@@ -233,13 +233,13 @@ form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; ma
 .nav { inset: 0 0 auto 0; height: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: var(--pad); pointer-events: auto; color: #fff; mix-blend-mode: difference; }
 .nav > * { position: static; }
-.nav .brand { font-size: 13px; letter-spacing: 0.04em; }
+.nav .brand { font-family: "Sud", var(--sans); font-size: 26px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
 .nav .menu > span, .nav .status, .nav .place { display: none !important; }
 .nav .menu { position: static; display: block; }
 .nav ul, .nav .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; justify-content: flex-end; }
 .nav.solid { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,0.92); backdrop-filter: blur(6px); }
 .nav.solid .nav-cta { background: var(--coral); border-color: var(--coral); color: #fff; }
-.nav-cta { border: 1px solid currentColor; border-radius: 99px; padding: 6px 14px; }
+.nav-cta { border: 1px solid currentColor; border-radius: 0; padding: 6px 14px; }
 .nav-cta:hover { font-style: normal !important; background: #fff; color: #000; }
 
 .hero { height: 200vh; position: relative; }
@@ -287,7 +287,11 @@ body.home .work-note, body.home .tagline { color: var(--cream); }
 .collab-title { margin: 0; pointer-events: auto; }
 .collab-note { color: var(--cream); max-width: 34em; margin: 0; }
 .collab-btn { font-family: "Sud", var(--sans); font-size: clamp(28px, 4vw, 56px); text-transform: uppercase; letter-spacing: 0.02em;
-  background: var(--coral); color: #fff; padding: 0.35em 1.1em 0.3em; border-radius: 99px; transition: background 0.2s, transform 0.2s; }
+  background: var(--coral); color: #fff; padding: 0.35em 1.1em 0.3em; border-radius: 0; transition: background 0.2s, transform 0.2s; }
 .collab-btn:hover { background: var(--papaya); transform: translateY(-2px); }
 .collab-alt { color: var(--cream); opacity: 0.8; margin: 0; }
 .collab-alt a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* pages other than home: plain top bar in the page's own colours (no blend) */
+body:not(.home) .nav { mix-blend-mode: normal; color: var(--fg); }
+body:not(.home) .nav .nav-cta:hover { background: var(--fg); color: var(--bg); }
