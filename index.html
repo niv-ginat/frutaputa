@@ -21,48 +21,37 @@
 </head>
 <body style="--bg:#ffffff;--fg:#2e2525">
 <header class="nav micro">
-  <a class="brand" href="index.html">Fruta Puta<br />Art with a twist of papaya</a>
-  <div class="menu">
-    <span>Menu</span>
-    <ul>
-      <li><a href="index.html#work">Work</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="press.html">Press</a></li>
-      <li><a href="work-together.html">Work together</a></li>
-      <li><a href="https://www.instagram.com/vivafrutaputa/" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-  </div>
-  <span class="status">Open for<br />commissions</span>
-  <span class="place">Madrid<br />est. 2021</span>
+  <a class="brand" href="index.html">Fruta Puta</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="press.html">Press</a></li>
+    <li><a href="https://www.instagram.com/vivafrutaputa/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a class="nav-cta" href="work-together.html">Let's collaborate</a></li>
+  </ul>
 </header>
-<div class="splash-wrap" data-dark>
-  <div class="splash">
-    <div class="splash-media">
+
+<!-- Hero: the intro video sits on top; scrolling slides it down off the screen and reveals the big call to action behind it. -->
+<div class="splash-wrap hero">
+  <div class="splash hero-stage">
+    <div class="hero-video">
+      <h1 class="hero-mark" aria-label="Fruta Puta">FRUTAPUTA</h1>
       <!-- TODO: new intro video (Nov 18 hit list). Replace video/FP_movie.mp4 with a new cut from recent work; keep it short, silent, ~1080p, < 10 MB. -->
       <video src="video/FP_movie.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <p class="hero-hint micro">Murals, painted tiles &amp; paintings · Madrid<br /><span class="paren">Scroll</span></p>
     </div>
-    <div class="splash-ring" aria-hidden="true"></div>
-    <button class="enter" aria-label="Enter Fruta Puta and see the work">
-      <span class="wordmark"></span>
-    </button>
-    <div class="enter-hint paren">Enter</div>
   </div>
 </div>
 
+<!-- The call to action stays put behind the page; project tiles weave over and under it as they scroll past. -->
+<div class="cta-layer" aria-hidden="false">
+  <a class="cta-big" href="work-together.html">Let's collaborate</a>
+</div>
+
 <main id="work" class="work">
-  <div class="title-block">
-    <h1 class="giant l1">The work</h1>
-    <span class="it l2">of</span>
-    <span class="giant l3">Fruta<br />Puta</span>
-    <p class="micro note-a">Murals, painted tiles, paintings and objects. Los Angeles, Nashville, Madrid. Hover to play, click to enter.</p>
-    <div class="order micro" role="group" aria-label="Order">
-      <button data-order="desc" aria-pressed="true">Newest first</button>
-      <button data-order="asc" aria-pressed="false">Oldest first</button>
-    </div>
-    <p class="micro note-b">Index — everything, in order of when it was made.</p>
-  </div>
+  <p class="micro work-note">The work — newest first. Hover to play, click to enter.</p>
   <div id="index" class="index micro"></div>
-  <p class="tagline"><a class="paren" href="work-together.html">Let's make something together</a></p>
+  <p class="tagline"><a class="paren" href="work-together.html">Murals, tiles, collaborations — let's talk</a></p>
 </main>
 <footer class="footer micro">
   <span>© Fruta Puta <span data-year></span></span>

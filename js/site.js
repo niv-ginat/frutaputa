@@ -51,24 +51,19 @@
 
   /* ---------- homepage ---------- */
   if (splashWrap) {
-    const splash = splashWrap.querySelector(".splash");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroVid = splashWrap.querySelector(".hero-video");
+    const ctaLayer = document.querySelector(".cta-layer");
+    const work = document.getElementById("work");
+    // Scroll 0 → one screen: the video slides down and off the bottom, uncovering the big "Let's collaborate".
+    // After that the page scrolls normally and the project tiles pass over and under the words.
     function onScroll() {
-      const total = splashWrap.offsetHeight - window.innerHeight;
-      const t = Math.min(1, Math.max(0, window.scrollY / total));
-      const vmin = Math.min(window.innerWidth, window.innerHeight);
-      const full = Math.hypot(window.innerWidth, window.innerHeight) / 2;
-      const small = vmin * 0.26;
-      const ease = reduce ? (t > 0.5 ? 1 : 0) : 1 - Math.pow(1 - t, 2);
-      splash.style.setProperty("--r", full + (small - full) * ease + "px");
-      splash.style.setProperty("--s", (1 - 0.6 * ease).toFixed(3));
-      splash.style.setProperty("--hint", (1 - t * 3).toFixed(3));
-      splashWrap.toggleAttribute("data-dark", ease < 0.6);
-      navTone();
+      const h = window.innerHeight;
+      const t = Math.min(1, Math.max(0, window.scrollY / h));
+      if (heroVid) heroVid.style.setProperty("--y", (reduce ? (t > 0.5 ? h : 0) : t * h * 1.02) + "px");
+      if (ctaLayer && work) ctaLayer.classList.toggle("gone", work.getBoundingClientRect().bottom < h * 0.75);
+      if (nav) nav.classList.toggle("solid", t >= 1);
     }
-    document.querySelector(".enter").addEventListener("click", () =>
-      document.getElementById("work").scrollIntoView({ behavior: reduce ? "auto" : "smooth" })
-    );
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     onScroll();
@@ -120,7 +115,7 @@
       if (n === cols && list.children.length === n && list.firstElementChild.classList.contains("m-col")) return;
       cols = n;
       const columns = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "m-col"; return c; });
-      tiles.forEach((t, i) => columns[i % n].appendChild(t));
+      tiles.forEach((t, i) => { t.classList.toggle("over", [0, 2, 3].includes(i % 5)); columns[i % n].appendChild(t); });
       list.replaceChildren(...columns);
     }
     window.addEventListener("resize", () => { if (colCount() !== cols) layout(); });
@@ -175,7 +170,8 @@
         </div>
         ${(p.description || []).length ? `<div class="p-desc just">${p.description.map((d) => `<p>${esc(d)}</p>`).join("")}</div>` : ""}
         ${yt}
-        ${!items.length && !yt ? `<div class="soon-block"><p class="giant">Coming<br />soon</p><p class="micro">Photos and film from this project are on their way.</p></div>` : ""}
+        ${(p.films || []).length ? `<div class="films">${p.films.map((f) => `<figure class="film-file"><video src="/${esc(f.src)}" ${f.poster ? `poster="/${esc(f.poster)}"` : ""} controls playsinline preload="none"></video><figcaption class="micro">${esc(f.title)} — film</figcaption></figure>`).join("")}</div>` : ""}
+        ${!items.length && !yt && !(p.films || []).length ? `<div class="soon-block"><p class="giant">Coming<br />soon</p><p class="micro">Photos and film from this project are on their way.</p></div>` : ""}
         <div class="gallery">${items
           .map((m, k) => `<figure>${media(m, p.title, "", m === p.loop ? p.cover : "")}<figcaption class="micro"><span>${esc(p.title)}</span><span>${k + 1} / ${n}</span></figcaption></figure>`)
           .join("")}</div>

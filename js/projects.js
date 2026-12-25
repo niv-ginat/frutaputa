@@ -593,6 +593,11 @@ window.PROJECTS = [
     slug: "virgens",
     page: "virgens", // frutaputa.com/projects/virgens
     noGrid: true, // the four Virgen tiles on the home grid link here instead
+    // finished films, played on this page (720×960, compressed from the Premiere finals in Black Tiles/Maria N/Exports)
+    films: [
+      { src: "video/films/virgen-1.mp4", poster: "images/projects/virgens/virgen-1.jpg", title: "Virgen 1" },
+      { src: "video/films/virgen-2.mp4", poster: "images/projects/virgens/virgen-2.jpg", title: "Virgen 2" },
+    ],
     title: "Virgens",
     year: 2026,
     month: 5,
