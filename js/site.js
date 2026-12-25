@@ -61,14 +61,17 @@
   if (splashWrap) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const heroVid = splashWrap.querySelector(".hero-video");
+    const HERO_TRAVEL = 2; // screens of scroll for the video to leave; .hero height = (1 + HERO_TRAVEL) × 100vh
     const ctaLayer = document.querySelector(".cta-layer");
     const work = document.getElementById("work");
     // Scroll 0 → one screen: the video slides down and off the bottom, uncovering the big "Let's collaborate".
     // After that the page scrolls normally and the project tiles pass over and under the words.
     function onScroll() {
       const h = window.innerHeight;
-      const t = Math.min(1, Math.max(0, window.scrollY / h));
-      if (heroVid) heroVid.style.setProperty("--y", (reduce ? (t > 0.5 ? h : 0) : t * h * 1.02) + "px");
+      // the video is "heavy": it takes 2 screens of scrolling to leave, and starts slow (ease-in), like it has weight
+      const t = Math.min(1, Math.max(0, window.scrollY / (h * HERO_TRAVEL)));
+      const e = reduce ? (t > 0.5 ? 1 : 0) : Math.pow(t, 1.8);
+      if (heroVid) heroVid.style.setProperty("--y", e * h * 1.02 + "px");
       if (ctaLayer && work) ctaLayer.classList.toggle("gone", work.getBoundingClientRect().bottom < h * 0.75);
       if (nav) nav.classList.toggle("solid", t >= 1);
     }
