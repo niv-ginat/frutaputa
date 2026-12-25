@@ -295,3 +295,13 @@ body.home .work-note, body.home .tagline { color: var(--cream); }
 /* pages other than home: plain top bar in the page's own colours (no blend) */
 body:not(.home) .nav { mix-blend-mode: normal; color: var(--fg); }
 body:not(.home) .nav .nav-cta:hover { background: var(--fg); color: var(--bg); }
+
+/* Dec 25: the call to action is one sticky element that lands at the bottom (replaces the fixed .cta-layer) */
+.cta-track { position: relative; }
+.cta-sticky { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.cta-sticky .cta-big { pointer-events: auto; }
+.collab-land { position: relative; z-index: 4; height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 14px;
+  padding-bottom: max(6vh, 40px); text-align: center; pointer-events: none; }
+.collab-land > * { pointer-events: auto; }
+.collab-land .collab-btn { margin-bottom: 4px; }
+.work { padding-bottom: 10vh; }
